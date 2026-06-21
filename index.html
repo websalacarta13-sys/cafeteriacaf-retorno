@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Retorno - León, Nicaragua</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c87941;
+            --primary-dark: #a0522d;
+            --primary-light: #e8a87c;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2d2d2d;
+            --light-gray: #3a3a3a;
+            --text-white: #ffffff;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-cream: #f5e6d3;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark-gray);
+            color: var(--text-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .header-top {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 8px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            font-family: var(--font-body);
+            letter-spacing: 0.3px;
+        }
+
+        .header-top a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .header-top a:hover {
+            color: var(--accent-cream);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 0 20px rgba(200, 121, 65, 0.4);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+            font-family: var(--font-body);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-body);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(200, 121, 65, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-white);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s;
+            font-family: var(--font-body);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            margin-top: 120px;
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26,26,26,0.9) 0%, rgba(45,45,45,0.8) 50%, rgba(26,26,26,0.95) 100%),
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=80') center/cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(200, 121, 65, 0.15) 0%, transparent 60%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+            font-family: var(--font-body);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(200, 121, 65, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(200, 121, 65, 0); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 30px rgba(0,0,0,0.5);
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: block;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            letter-spacing: 0.2px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        /* ========== PROMO BANNER ========== */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 60px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .promo-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .promo-text h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .promo-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .promo-price {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        .promo-price small {
+            font-family: var(--font-body);
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+
+        .promo-valid {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .promo-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .promo-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            transform: rotate(-3deg);
+            transition: transform 0.5s;
+        }
+
+        .promo-image img:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        /* ========== SECTIONS GENERAL ========== */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -1px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 25px auto 0;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ========== MENU CARDS ========== */
+        .menu-section {
+            background: var(--medium-gray);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--dark-gray);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid var(--light-gray);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: var(--primary);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+            font-family: var(--font-body);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-card-img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-content {
+            padding: 25px;
+        }
+
+        .menu-card-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .menu-card-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-price {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .menu-card-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-left: 8px;
+            font-family: var(--font-body);
+        }
+
+        .menu-card-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-card-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        /* ========== GALLERY ========== */
+        .gallery-section {
+            background: var(--dark-gray);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 280px);
+            gap: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .gallery-overlay p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews-section {
+            background: var(--medium-gray);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--dark-gray);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .review-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .review-stars {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-style: italic;
+            font-family: var(--font-display);
+            font-weight: 400;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: var(--font-display);
+        }
+
+        .review-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+            letter-spacing: 0.3px;
+        }
+
+        .review-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .review-verified {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--primary);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        /* ========== LOCATION / MAP ========== */
+        .location-section {
+            background: var(--dark-gray);
+            padding-bottom: 0;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        .location-info {
+            background: var(--medium-gray);
+            padding: 80px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-info h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .location-info h2 span {
+            color: var(--primary);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .location-detail {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+
+        .location-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .location-detail h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-family: var(--font-body);
+            letter-spacing: 0.3px;
+        }
+
+        .location-detail p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .location-map {
+            position: relative;
+            min-height: 500px;
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            border: none;
+            filter: grayscale(0.3) contrast(1.1);
+        }
+
+        /* ========== HOURS / FEATURES ========== */
+        .features-section {
+            background: var(--medium-gray);
+            padding: 80px 5%;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--dark-gray);
+            border-radius: 20px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(200, 121, 65, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 0 auto 20px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover .feature-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .feature-item h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* ========== NEWSLETTER / CTA ========== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            background-size: 100px 100px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            font-size: 1.15rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-dark);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-body);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-transparent {
+            background: transparent;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid rgba(255,255,255,0.5);
+            transition: all 0.3s;
+            font-family: var(--font-body);
+        }
+
+        .btn-transparent:hover {
+            background: white;
+            color: var(--primary-dark);
+            border-color: white;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #111;
+            padding: 80px 5% 30px;
+            border-top: 3px solid var(--primary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-brand .logo-text {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            display: block;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: var(--font-body);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--light-gray);
+            padding-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .footer-bottom a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .promo-content { grid-template-columns: 1fr; text-align: center; }
+            .promo-image { order: -1; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 200px); }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .gallery-item:nth-child(4) { grid-column: span 1; }
+            .location-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 3.2rem; }
+            .hero-stats { gap: 30px; }
+            .section-header h2 { font-size: 2.4rem; }
+            .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 250px); }
+            .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+            .features-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .promo-text h2 { font-size: 2.6rem; }
+            .promo-price { font-size: 3rem; }
+            .cta-section h2 { font-size: 2.6rem; }
+            .location-info h2 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="header-top">
+            <a href="#"><i class="fas fa-map-marker-alt"></i> C4PF+7J4, León, Nicaragua</a>
+            <a href="tel:+50500000000"><i class="fas fa-phone"></i> +505 0000-0000</a>
+            <a href="#"><i class="fas fa-clock"></i> Lun - Dom: 7:00 AM - 9:00 PM</a>
+        </div>
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-store"></i></div>
+                <div class="logo-text">Café <span>Retorno</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#ubicacion" class="btn-outline">Encuéntranos</a>
+                <a href="#menu" class="btn-primary"><i class="fas fa-clipboard-list"></i> Ver Menú</a>
+            </div>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-award"></i> El mejor café de León</div>
+            <h1>Donde cada taza <span>es un regreso</span></h1>
+            <p>Descubre el auténtico sabor del café nicaragüense en un ambiente acogedor y moderno. Café de especialidad, repostería artesanal y momentos inolvidables.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary"><i class="fas fa-utensils"></i> Explorar Menú</a>
+                <a href="#ubicacion" class="btn-outline"><i class="fas fa-location-arrow"></i> Cómo Llegar</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Años de experiencia</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Variedades de café</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.8</span>
+                    <span class="stat-label">Calificación promedio</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <div class="promo-text">
+                <h2>¡Promoción de la Semana!</h2>
+                <p>Disfruta de nuestro desayuno completo con café de especialidad, tostadas artesanales y frutas frescas. El combo perfecto para comenzar tu día con energía.</p>
+                <div class="promo-price">C$ 120 <small>córdobas</small></div>
+                <div class="promo-valid"><i class="fas fa-calendar-check"></i> Válido hasta el 30 de Junio, 2026</div>
+                <a href="#" class="btn-white"><i class="fas fa-percent"></i> Ver Oferta</a>
+            </div>
+            <div class="promo-image">
+                <img src="https://images.unsplash.com/photo-1493857671505-72943e2dae1b?w=600&q=80" alt="Desayuno Café Retorno">
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section" id="menu">
+        <div class="section-header fade-in">
+            <h2>Nuestro Menú</h2>
+            <p>Preparado con los mejores granos de café de Nicaragua y los ingredientes más frescos</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card fade-in">
+                <span class="menu-card-badge">Más Vendido</span>
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="Cappuccino" class="menu-card-img">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Cappuccino Clásico</h3>
+                    <p class="menu-card-desc">Espresso doble con leche vaporizada y espuma de leche cremosa. Decorado con arte latte.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">C$ 65</span>
+                        <button class="menu-card-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <span class="menu-card-badge">Nuevo</span>
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Frappé" class="menu-card-img">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Frappé de Caramelo</h3>
+                    <p class="menu-card-desc">Café frío mezclado con hielo, caramelo y crema batida. Refrescante y delicioso.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">C$ 85</span>
+                        <button class="menu-card-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80" alt="Croissant" class="menu-card-img">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Croissant de Almendra</h3>
+                    <p class="menu-card-desc">Masa hojaldrada francesa rellena de crema de almendra y cubierta con almendras tostadas.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">C$ 55</span>
+                        <button class="menu-card-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <span class="menu-card-badge">Popular</span>
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Latte" class="menu-card-img">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Latte de Vainilla</h3>
+                    <p class="menu-card-desc">Espresso suave con leche caliente y un toque de jarabe de vainilla natural.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">C$ 70</span>
+                        <button class="menu-card-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Tarta" class="menu-card-img">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Tarta de Frutas</h3>
+                    <p class="menu-card-desc">Base de masa quebrada con crema pastelera y frutas frescas de temporada.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">C$ 95</span>
+                        <button class="menu-card-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <span class="menu-card-badge">Recomendado</span>
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=80" alt="Cold Brew" class="menu-card-img">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Cold Brew Artesanal</h3>
+                    <p class="menu-card-desc">Café infusionado en frío durante 24 horas. Suave, sin acidez y con notas de chocolate.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">C$ 75</span>
+                        <button class="menu-card-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section" id="galeria">
+        <div class="section-header fade-in">
+            <h2>Nuestra Galería</h2>
+            <p>Un vistazo a la experiencia Café Retorno</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Interior del café">
+                <div class="gallery-overlay">
+                    <h3>Ambiente Acogedor</h3>
+                    <p>Diseño moderno con toques cálidos</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Café espresso">
+                <div class="gallery-overlay">
+                    <h3>Café de Especialidad</h3>
+                    <p>Granos seleccionados de Nicaragua</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1559925393-8e0c32badbb2?w=600&q=80" alt="Repostería">
+                <div class="gallery-overlay">
+                    <h3>Repostería Artesanal</h3>
+                    <p>Hecha todos los días en casa</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80" alt="Espacio de trabajo">
+                <div class="gallery-overlay">
+                    <h3>Espacio de Trabajo</h3>
+                    <p>WiFi rápido y ambiente productivo</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Granos de café">
+                <div class="gallery-overlay">
+                    <h3>Tostado Propio</h3>
+                    <p>Control de calidad en cada taza</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews-section" id="opiniones">
+        <div class="section-header fade-in">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <p>Opiniones reales de quienes ya nos visitaron</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="review-verified"><i class="fas fa-check-circle"></i> Verificado</div>
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"El mejor café de León, sin duda. El ambiente es perfecto para trabajar o reunirse con amigos. El cappuccino es exquisito y el servicio siempre es excelente. ¡Vuelvo cada semana!"</p>
+                <div class="review-author">
+                    <div class="review-avatar">MR</div>
+                    <div class="review-info">
+                        <h4>María Rodríguez</h4>
+                        <span>Local Guide · Hace 2 semanas</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-verified"><i class="fas fa-check-circle"></i> Verificado</div>
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">"Increíble descubrimiento en León. Los postres son deliciosos y el café cold brew es el mejor que he probado en Nicaragua. El personal es muy amable y el lugar tiene un diseño muy bonito."</p>
+                <div class="review-author">
+                    <div class="review-avatar">JL</div>
+                    <div class="review-info">
+                        <h4>Juan López</h4>
+                        <span>Viajero · Hace 1 mes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-verified"><i class="fas fa-check-circle"></i> Verificado</div>
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Me encanta venir aquí a estudiar. El WiFi es rápido, las mesas son cómodas y el café me mantiene despierto durante horas. El croissant de almendra es mi favorito. ¡Altamente recomendado!"</p>
+                <div class="review-author">
+                    <div class="review-avatar">AG</div>
+                    <div class="review-info">
+                        <h4>Ana Gutiérrez</h4>
+                        <span>Estudiante · Hace 3 semanas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="location-section" id="ubicacion">
+        <div class="section-header fade-in" style="padding-top: 100px;">
+            <h2>Encuéntranos</h2>
+            <p>Estamos en el corazón de León, Nicaragua</p>
+        </div>
+        <div class="location-grid">
+            <div class="location-info fade-in">
+                <h2>Visítanos en <span>León</span></h2>
+                
+                <div class="location-detail">
+                    <div class="location-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4>Dirección</h4>
+                        <p>C4PF+7J4, León, Nicaragua<br>Barrio central, a dos cuadras de la Catedral</p>
+                    </div>
+                </div>
+                
+                <div class="location-detail">
+                    <div class="location-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h4>Horario de Atención</h4>
+                        <p>Lunes a Viernes: 7:00 AM - 9:00 PM<br>Sábado y Domingo: 8:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="location-detail">
+                    <div class="location-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Contacto</h4>
+                        <p>Teléfono: +505 0000-0000<br>Email: hola@caferetorno.com</p>
+                    </div>
+                </div>
+                
+                <div class="location-detail">
+                    <div class="location-icon"><i class="fas fa-parking"></i></div>
+                    <div>
+                        <h4>Estacionamiento</h4>
+                        <p>Estacionamiento gratuito disponible para clientes en las instalaciones.</p>
+                    </div>
+                </div>
+                
+                <a href="https://www.google.com/maps/search/?api=1&query=C4PF%2B7J4%2C+Le%C3%B3n%2C+Nicaragua" target="_blank" class="btn-primary" style="margin-top: 20px;">
+                    <i class="fas fa-location-arrow"></i> Abrir en Google Maps
+                </a>
+            </div>
+            <div class="location-map fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15610.893456789!2d-86.8789!3d12.4378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f70dc18b85c1c5b%3A0x123456789abcdef!2sLe%C3%B3n%2C%20Nicaragua!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+                <h3>WiFi Gratis</h3>
+                <p>Conexión de alta velocidad para trabajar o navegar</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-chair"></i></div>
+                <h3>Ambiente Cómodo</h3>
+                <p>Mesas amplias y sillas ergonómicas para tu comodidad</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-birthday-cake"></i></div>
+                <h3>Repostería Fresca</h3>
+                <p>Elaborada diariamente con ingredientes naturales</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-motorcycle"></i></div>
+                <h3>Delivery</h3>
+                <p>Llevamos tu café favorito hasta la puerta de tu casa</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>¡Únete a la familia Café Retorno!</h2>
+            <p>Descarga nuestra app y obtén descuentos exclusivos, acumula puntos con cada compra y recibe notificaciones de nuestras promociones especiales.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-white"><i class="fab fa-apple"></i> App Store</a>
+                <a href="#" class="btn-transparent"><i class="fab fa-google-play"></i> Google Play</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-text">Café <span>Retorno</span></div>
+                <p>El auténtico sabor del café nicaragüense en el corazón de León. Ven y descubre por qué cada taza es un regreso a lo esencial.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Menú</h4>
+                <ul>
+                    <li><a href="#">Bebidas Calientes</a></li>
+                    <li><a href="#">Bebidas Frías</a></li>
+                    <li><a href="#">Repostería</a></li>
+                    <li><a href="#">Desayunos</a></li>
+                    <li><a href="#">Especiales</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Nuestra Historia</a></li>
+                    <li><a href="#">Trabaja con Nosotros</a></li>
+                    <li><a href="#">Prensa</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Política de Cookies</a></li>
+                    <li><a href="#">Aviso Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Café Retorno. Todos los derechos reservados. | C4PF+7J4, León, Nicaragua</p>
+            <p style="margin-top: 10px;">
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Cookies</a>
+                <a href="#">Accesibilidad</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 5px 30px rgba(0,0,0,0.3)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'var(--dark-gray)';
+            navLinks.style.padding = '20px';
+            navLinks.style.borderTop = '2px solid var(--primary)';
+        });
+    </script>
+
+</body>
+</html>
